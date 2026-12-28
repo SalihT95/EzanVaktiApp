@@ -1,3 +1,9 @@
 <resources>
-    <string name="app_name">EzanVaktiApp</string>
+    <string name="app_name">Ezan Vakti</string>
+    <string name="widget_compact_label">Ezan Vakti — Kompakt Sayaç</string>
+    <string name="widget_compact_desc">Sıradaki namaz vakti ve canlı geri sayım</string>
+    <string name="widget_daily_label">Ezan Vakti — 6 Vakit Şeridi</string>
+    <string name="widget_daily_desc">Günün 6 namaz vakti ve kalan süre</string>
+    <string name="widget_verse_label">Ezan Vakti — Günün Ayeti</string>
+    <string name="widget_verse_desc">Kilit ekranı ve ana ekran için Günün Ayeti ve sıradaki vakit</string>
 </resources>

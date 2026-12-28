@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html class="light" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>İbadet Takibi</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#0f4d3a",
+                        "accent-gold": "#D4AF37",
+                        "background-light": "#f6f8f7",
+                        "background-dark": "#12201c",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1a2c26",
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "sans-serif"]
+                    },
+                    backgroundImage: {
+                        'geometric-pattern': "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%230f4d3a' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#121715] dark:text-gray-100 transition-colors duration-300">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden bg-geometric-pattern">
+<header class="flex items-center justify-between p-6 pt-8 bg-transparent">
+<div class="flex flex-col">
+<span class="text-sm font-medium text-gray-500 dark:text-gray-400">Selamun Aleyküm</span>
+<div class="flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-primary dark:text-emerald-400 text-[18px]">location_on</span>
+<h2 class="text-lg font-bold text-gray-900 dark:text-white">İstanbul, TR</h2>
+</div>
+</div>
+<button class="flex items-center justify-center p-2 rounded-full bg-white dark:bg-surface-dark shadow-sm border border-gray-100 dark:border-gray-800 text-gray-600 dark:text-gray-300">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<main class="flex-1 flex flex-col gap-6 px-6 pb-24">
+<div class="relative w-full overflow-hidden rounded-2xl bg-primary text-white shadow-lg shadow-primary/20">
+<div class="absolute inset-0 bg-gradient-to-br from-primary via-[#16604a] to-[#D4AF37]/30 opacity-90"></div>
+<div class="absolute top-0 right-0 -mt-8 -mr-8 w-32 h-32 bg-white opacity-5 rounded-full blur-2xl"></div>
+<div class="absolute bottom-0 left-0 -mb-8 -ml-8 w-40 h-40 bg-[#D4AF37] opacity-10 rounded-full blur-3xl"></div>
+<div class="relative z-10 p-6 flex flex-col gap-6">
+<div class="flex justify-between items-start">
+<div>
+<p class="text-emerald-100 text-sm font-medium tracking-wide uppercase">Sıradaki Vakit</p>
+<h1 class="text-4xl font-bold mt-1">İkindi</h1>
+<p class="text-emerald-100/80 text-sm mt-1">Başlangıç 17:23</p>
+</div>
+<div class="bg-white/10 backdrop-blur-sm p-2 rounded-lg border border-white/10">
+<span class="material-symbols-outlined text-white" style="font-size: 32px;">wb_twilight</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-end">
+<span class="text-sm font-medium text-emerald-100">Kalan Süre</span>
+</div>
+<div class="flex items-baseline gap-1">
+<span class="text-5xl font-bold tracking-tight text-white font-mono">01:24:32</span>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h3 class="text-lg font-bold text-gray-900 dark:text-white">Kılınan Namazlar</h3>
+<span class="text-xs font-semibold text-primary dark:text-emerald-400 bg-primary/5 px-2 py-1 rounded-md">Bugün</span>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between p-4 rounded-xl bg-white dark:bg-surface-dark border border-gray-100 dark:border-gray-800 shadow-sm transition-all hover:shadow-md">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 rounded-full bg-emerald-50 dark:bg-emerald-900/30 flex items-center justify-center text-primary dark:text-emerald-400">
+<span class="material-symbols-outlined">flare</span>
+</div>
+<div>
+<h4 class="font-bold text-gray-900 dark:text-white">Sabah</h4>
+<p class="text-xs text-gray-500 dark:text-gray-400 font-medium">05:42</p>
+</div>
+</div>
+<button class="text-primary dark:text-emerald-400 transition-transform active:scale-90">
+<span class="material-symbols-outlined text-[28px] filled">check_circle</span>
+</button>
+</div>
+<div class="flex items-center justify-between p-4 rounded-xl bg-white dark:bg-surface-dark border border-gray-100 dark:border-gray-800 shadow-sm transition-all hover:shadow-md">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 rounded-full bg-emerald-50 dark:bg-emerald-900/30 flex items-center justify-center text-primary dark:text-emerald-400">
+<span class="material-symbols-outlined">light_mode</span>
+</div>
+<div>
+<h4 class="font-bold text-gray-900 dark:text-white">Öğle</h4>
+<p class="text-xs text-gray-500 dark:text-gray-400 font-medium">13:12</p>
+</div>
+</div>
+<button class="text-primary dark:text-emerald-400 transition-transform active:scale-90">
+<span class="material-symbols-outlined text-[28px] filled">check_circle</span>
+</button>
+</div>
+<div class="flex items-center justify-between p-4 rounded-xl bg-white dark:bg-surface-dark border-2 border-accent-gold/50 shadow-sm relative overflow-hidden">
+<div class="absolute inset-y-0 left-0 w-1 bg-accent-gold"></div>
+<div class="flex items-center gap-4 pl-2">
+<div class="h-10 w-10 rounded-full bg-accent-gold/10 flex items-center justify-center text-accent-gold">
+<span class="material-symbols-outlined">wb_sunny</span>
+</div>
+<div>
+<h4 class="font-bold text-gray-900 dark:text-white">İkindi</h4>
+<p class="text-xs text-accent-gold font-bold">17:23</p>
+</div>
+</div>
+<button class="text-gray-300 dark:text-gray-600 hover:text-primary dark:hover:text-emerald-400 transition-colors active:scale-90">
+<span class="material-symbols-outlined text-[28px]">radio_button_unchecked</span>
+</button>
+</div>
+<div class="flex items-center justify-between p-4 rounded-xl bg-white dark:bg-surface-dark border border-gray-100 dark:border-gray-800 shadow-sm opacity-80">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 rounded-full bg-gray-50 dark:bg-gray-800 flex items-center justify-center text-gray-400">
+<span class="material-symbols-outlined">nights_stay</span>
+</div>
+<div>
+<h4 class="font-bold text-gray-700 dark:text-gray-300">Akşam</h4>
+<p class="text-xs text-gray-500 dark:text-gray-400 font-medium">20:15</p>
+</div>
+</div>
+<button class="text-gray-300 dark:text-gray-600 transition-colors active:scale-90 cursor-default">
+<span class="material-symbols-outlined text-[28px]">radio_button_unchecked</span>
+</button>
+</div>
+<div class="flex items-center justify-between p-4 rounded-xl bg-white dark:bg-surface-dark border border-gray-100 dark:border-gray-800 shadow-sm opacity-80">
+<div class="flex items-center gap-4">
+<div class="h-10 w-10 rounded-full bg-gray-50 dark:bg-gray-800 flex items-center justify-center text-gray-400">
+<span class="material-symbols-outlined">bedtime</span>
+</div>
+<div>
+<h4 class="font-bold text-gray-700 dark:text-gray-300">Yatsı</h4>
+<p class="text-xs text-gray-500 dark:text-gray-400 font-medium">21:45</p>
+</div>
+</div>
+<button class="text-gray-300 dark:text-gray-600 transition-colors active:scale-90 cursor-default">
+<span class="material-symbols-outlined text-[28px]">radio_button_unchecked</span>
+</button>
+</div>
+</div>
+</div>
+<div class="relative overflow-hidden rounded-2xl bg-white dark:bg-surface-dark border border-gray-100 dark:border-gray-800 shadow-sm p-5 mt-2">
+<div class="flex flex-col gap-4">
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-1">
+<h3 class="text-lg font-bold text-gray-900 dark:text-white">Günlük Kuran Hedefi</h3>
+<p class="text-sm text-gray-500 dark:text-gray-400">3. Cüz • Sayfa 12 / 604</p>
+</div>
+<div class="p-2 bg-primary/10 rounded-full">
+<span class="material-symbols-outlined text-primary dark:text-emerald-400">menu_book</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center text-xs font-medium text-gray-500 dark:text-gray-400">
+<span>İlerleme</span>
+<span class="text-primary dark:text-emerald-400 font-bold">45%</span>
+</div>
+<div class="h-2 w-full rounded-full bg-gray-100 dark:bg-gray-700 overflow-hidden">
+<div class="h-full rounded-full bg-gradient-to-r from-primary to-accent-gold" style="width: 45%;"></div>
+</div>
+</div>
+<button class="mt-2 w-full flex items-center justify-center gap-2 rounded-lg bg-primary hover:bg-primary/90 text-white font-bold py-3 transition-colors active:scale-[0.98]">
+<span>Şimdi Oku</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<div class="absolute -bottom-10 -right-10 w-40 h-40 opacity-5 dark:opacity-10 pointer-events-none bg-contain bg-no-repeat" data-alt="Abstract islamic floral pattern decoration" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAfgGlXWqmFdtLCyE9PAcz0JfBcHOFw0p5e0aWEmGcjrcr_IEABwE0rE0cKhopajqFjIMgYxvKRDy9WI7FSGbKOR7tBrlGMaWgtFEphiwO0tRVKhzYj54titzpcHglu0TnocBCrBNLs7tM6hUvmfy4y_PwzhNVN6n-2VnxpjMKnEIOQE71c7Anv1krXNniVUwUnUwfi2ikrXCrtCqDMAeBNpLSvmORFLKeDVR-FA_fkoRrY7MWnZOfHlU7wMsITCV4wcGqYZAApHxtP');"></div>
+</div>
+<div class="p-4 rounded-xl bg-accent-gold/10 border border-accent-gold/20 flex gap-3 items-start">
+<span class="material-symbols-outlined text-accent-gold/80 mt-0.5">format_quote</span>
+<div>
+<p class="text-sm text-gray-800 dark:text-gray-200 italic font-medium">"Muhakkak ki namaz, hayâsızlıktan ve kötülükten alıkoyar."</p>
+<p class="text-xs text-gray-500 dark:text-gray-400 mt-1 font-bold">Ankebut Suresi, 29:45</p>
+</div>
+</div>
+</main>
+<nav class="fixed bottom-0 left-0 right-0 bg-white/90 dark:bg-surface-dark/90 backdrop-blur-md border-t border-gray-100 dark:border-gray-800 pb-safe pt-2 px-6">
+<div class="flex justify-around items-center h-16">
+<button class="flex flex-col items-center gap-1 text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-medium">Ana Sayfa</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
+<span class="material-symbols-outlined">explore</span>
+<span class="text-[10px] font-medium">Kıble</span>
+</button>
+<div class="relative -top-6">
+<button class="flex items-center justify-center w-14 h-14 rounded-full bg-primary text-white shadow-lg shadow-primary/30 border-4 border-white dark:border-background-dark">
+<span class="material-symbols-outlined text-[28px]">menu_book</span>
+</button>
+</div>
+<button class="flex flex-col items-center gap-1 text-primary dark:text-emerald-400">
+<span class="material-symbols-outlined filled">task_alt</span>
+<span class="text-[10px] font-bold">Takip</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-medium">Ayarlar</span>
+</button>
+</div>
+<div class="h-5 w-full"></div>
+</nav>
+</div>
+
+</body></html>
