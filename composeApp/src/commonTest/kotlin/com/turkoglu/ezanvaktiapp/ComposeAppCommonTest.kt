@@ -80,7 +80,7 @@ class ComposeAppCommonTest {
             assertEquals(surah.ayahCount, ayahs.size, "Ayah count mismatch for ${surah.turkishName}")
         }
 
-        assertTrue(OfflineTefsirSeed.tefsirs.size >= 20)
+        assertTrue(OfflineTefsirSeed.tefsirs.size >= 40)
         assertEquals(
             OfflineTefsirSeed.tefsirs.size,
             OfflineTefsirSeed.tefsirs.map { it.id }.toSet().size

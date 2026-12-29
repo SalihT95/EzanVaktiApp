@@ -203,20 +203,38 @@ class DailyPrayersWidgetProvider : AppWidgetProvider() {
         val next = AndroidWidgetStore.resolveNextPrayer(snapshot)
         val clickPi = AndroidWidgetStore.launchAppPendingIntent(context, 102)
 
+        val cells = listOf(
+            Triple("İmsak", R.id.cell_w_fajr, R.id.tv_w_fajr_label to (R.id.tv_w_fajr to snapshot.fajr)),
+            Triple("Güneş", R.id.cell_w_sun, R.id.tv_w_sun_label to (R.id.tv_w_sun to snapshot.sun)),
+            Triple("Öğle", R.id.cell_w_dhuhr, R.id.tv_w_dhuhr_label to (R.id.tv_w_dhuhr to snapshot.dhuhr)),
+            Triple("İkindi", R.id.cell_w_asr, R.id.tv_w_asr_label to (R.id.tv_w_asr to snapshot.asr)),
+            Triple("Akşam", R.id.cell_w_maghrib, R.id.tv_w_maghrib_label to (R.id.tv_w_maghrib to snapshot.maghrib)),
+            Triple("Yatsı", R.id.cell_w_isha, R.id.tv_w_isha_label to (R.id.tv_w_isha to snapshot.isha))
+        )
+
         appWidgetIds.forEach { widgetId ->
             val views = RemoteViews(context.packageName, R.layout.widget_daily_prayers).apply {
-                setTextViewText(R.id.tv_daily_location, snapshot.displayLocation)
-                setTextViewText(R.id.tv_daily_next, "Sıradaki: ${next.name} • ${next.timeText}")
+                setTextViewText(R.id.tv_daily_next, "${next.name} • ${next.timeText}")
+                setTextViewText(R.id.tv_daily_location, "• ${snapshot.displayLocation}")
                 setChronometer(R.id.chr_daily_countdown, next.chronometerBaseElapsedRealtime, null, true)
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
                     setChronometerCountDown(R.id.chr_daily_countdown, true)
                 }
-                setTextViewText(R.id.tv_w_fajr, "İms\n${snapshot.fajr}")
-                setTextViewText(R.id.tv_w_sun, "Gün\n${snapshot.sun}")
-                setTextViewText(R.id.tv_w_dhuhr, "Öğl\n${snapshot.dhuhr}")
-                setTextViewText(R.id.tv_w_asr, "İkn\n${snapshot.asr}")
-                setTextViewText(R.id.tv_w_maghrib, "Akş\n${snapshot.maghrib}")
-                setTextViewText(R.id.tv_w_isha, "Yat\n${snapshot.isha}")
+
+                cells.forEach { (prayerName, cellId, pair) ->
+                    val (labelId, timePair) = pair
+                    val (timeId, timeVal) = timePair
+                    val isNext = prayerName == next.name
+                    setTextViewText(timeId, timeVal)
+                    setInt(
+                        cellId,
+                        "setBackgroundResource",
+                        if (isNext) R.drawable.widget_prayer_active_bg else R.drawable.widget_prayer_item_bg
+                    )
+                    setTextColor(labelId, if (isNext) 0xFFF6E3A1.toInt() else 0xFFB8E4D3.toInt())
+                    setTextColor(timeId, if (isNext) 0xFFF6E3A1.toInt() else 0xFFFFFFFF.toInt())
+                }
+
                 setOnClickPendingIntent(R.id.widget_daily_root, clickPi)
             }
             appWidgetManager.updateAppWidget(widgetId, views)
@@ -232,9 +250,9 @@ class DailyVerseWidgetProvider : AppWidgetProvider() {
 
         appWidgetIds.forEach { widgetId ->
             val views = RemoteViews(context.packageName, R.layout.widget_daily_verse).apply {
-                setTextViewText(R.id.tv_verse_next_prayer, "${next.name} ${next.timeText}")
+                setTextViewText(R.id.tv_verse_next_prayer, "${next.name} • ${next.timeText}")
                 setTextViewText(R.id.tv_verse_body, "\"${snapshot.dailyVerseText}\"")
-                setTextViewText(R.id.tv_verse_ref, "${snapshot.dailyVerseRef} • Tefsirini oku →")
+                setTextViewText(R.id.tv_verse_ref, snapshot.dailyVerseRef)
                 setOnClickPendingIntent(R.id.widget_verse_root, clickPi)
             }
             appWidgetManager.updateAppWidget(widgetId, views)
@@ -303,17 +321,39 @@ object PrayerNotificationHelper {
             }
         }
 
+        val notifCells = listOf(
+            Triple("İmsak", R.id.cell_n_fajr, R.id.tv_n_fajr_label to (R.id.tv_n_fajr to snapshot.fajr)),
+            Triple("Güneş", R.id.cell_n_sun, R.id.tv_n_sun_label to (R.id.tv_n_sun to snapshot.sun)),
+            Triple("Öğle", R.id.cell_n_dhuhr, R.id.tv_n_dhuhr_label to (R.id.tv_n_dhuhr to snapshot.dhuhr)),
+            Triple("İkindi", R.id.cell_n_asr, R.id.tv_n_asr_label to (R.id.tv_n_asr to snapshot.asr)),
+            Triple("Akşam", R.id.cell_n_maghrib, R.id.tv_n_maghrib_label to (R.id.tv_n_maghrib to snapshot.maghrib)),
+            Triple("Yatsı", R.id.cell_n_isha, R.id.tv_n_isha_label to (R.id.tv_n_isha to snapshot.isha))
+        )
+        val activeLabelColor = ContextCompat.getColor(context, R.color.notif_gold)
+        val inactiveLabelColor = ContextCompat.getColor(context, R.color.notif_subtitle)
+        val activeTimeColor = ContextCompat.getColor(context, R.color.notif_title)
+        val inactiveTimeColor = ContextCompat.getColor(context, R.color.notif_body)
+
         val expanded = RemoteViews(context.packageName, R.layout.notification_widget_expanded).apply {
-            setTextViewText(R.id.tv_notif_exp_title, "Sıradaki Vakit: ${next.name} • ${next.timeText}")
+            setTextViewText(R.id.tv_notif_exp_title, "Sıradaki: ${next.name} • ${next.timeText}")
             setTextViewText(R.id.tv_notif_exp_location, snapshot.displayLocation)
             setChronometer(R.id.chr_notif_exp_countdown, next.chronometerBaseElapsedRealtime, null, true)
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
                 setChronometerCountDown(R.id.chr_notif_exp_countdown, true)
             }
-            setTextViewText(
-                R.id.tv_notif_exp_strip,
-                "İms ${snapshot.fajr} • Gün ${snapshot.sun} • Öğl ${snapshot.dhuhr} • İkn ${snapshot.asr} • Akş ${snapshot.maghrib} • Yat ${snapshot.isha}"
-            )
+            notifCells.forEach { (prayerName, cellId, pair) ->
+                val (labelId, timePair) = pair
+                val (timeId, timeVal) = timePair
+                val isNext = prayerName == next.name
+                setTextViewText(timeId, timeVal)
+                setInt(
+                    cellId,
+                    "setBackgroundResource",
+                    if (isNext) R.drawable.notif_active_bg else R.drawable.notif_chip_bg
+                )
+                setTextColor(labelId, if (isNext) activeLabelColor else inactiveLabelColor)
+                setTextColor(timeId, if (isNext) activeTimeColor else inactiveTimeColor)
+            }
             if (snapshot.showVerseOnLockScreen && snapshot.dailyVerseText.isNotBlank()) {
                 setViewVisibility(R.id.layout_notif_verse, View.VISIBLE)
                 setTextViewText(R.id.tv_notif_verse, "\"${snapshot.dailyVerseText}\"")

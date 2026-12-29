@@ -3,6 +3,7 @@ package com.turkoglu.ezanvaktiapp.ui.screens
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -21,8 +23,11 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -30,10 +35,13 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Tab
+import androidx.compose.material3.TabRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -43,6 +51,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.turkoglu.ezanvaktiapp.core.presentation.AccentGold
 import com.turkoglu.ezanvaktiapp.core.presentation.PrimaryEmerald
+import com.turkoglu.ezanvaktiapp.domain.model.Ayah
+import com.turkoglu.ezanvaktiapp.domain.model.Surah
 import com.turkoglu.ezanvaktiapp.domain.model.Tefsir
 import com.turkoglu.ezanvaktiapp.ui.theme.LocalReadingBackground
 import com.turkoglu.ezanvaktiapp.ui.viewmodel.TefsirUiState
@@ -50,10 +60,12 @@ import com.turkoglu.ezanvaktiapp.ui.viewmodel.TefsirUiState
 @Composable
 fun TefsirListScreen(
     state: TefsirUiState,
+    onSelectTab: (Int) -> Unit,
     onSearchChange: (String) -> Unit,
     onToggleFavorites: () -> Unit,
     onClearSurahFilter: () -> Unit,
     onSelectTefsir: (Int) -> Unit,
+    onSelectSurahTefsir: (Int) -> Unit,
     onToggleItemFavorite: (Tefsir) -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -63,32 +75,63 @@ fun TefsirListScreen(
             .background(MaterialTheme.colorScheme.background)
     ) {
         Column(
-            modifier = Modifier.padding(horizontal = 20.dp, vertical = 16.dp),
+            modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 10.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+            Column {
+                Text(
+                    text = "Tefsir Kütüphanesi",
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    text = "${state.allTefsirs.size} konulu tefsir + ${state.allSurahs.size} sure (6.236 ayet) el-Muhtasar • İnternetsiz",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+
+            TabRow(
+                selectedTabIndex = state.selectedTab,
+                containerColor = MaterialTheme.colorScheme.surface,
+                contentColor = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.clip(RoundedCornerShape(14.dp))
             ) {
-                Column {
-                    Text(
-                        text = "Tefsir Kütüphanesi",
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Text(
-                        text = "${state.allTefsirs.size} kapsamlı sure ve ayet tefsiri • İnternetsiz",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
+                Tab(
+                    selected = state.selectedTab == 0,
+                    onClick = { onSelectTab(0) },
+                    text = {
+                        Text(
+                            text = "Konulu Tefsirler (${state.allTefsirs.size})",
+                            fontWeight = if (state.selectedTab == 0) FontWeight.Bold else FontWeight.Medium,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                )
+                Tab(
+                    selected = state.selectedTab == 1,
+                    onClick = { onSelectTab(1) },
+                    text = {
+                        Text(
+                            text = "114 Sure (el-Muhtasar)",
+                            fontWeight = if (state.selectedTab == 1) FontWeight.Bold else FontWeight.Medium,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                )
             }
 
             OutlinedTextField(
                 value = state.searchQuery,
                 onValueChange = onSearchChange,
-                placeholder = { Text("Sure, konu veya ayet ara...") },
+                placeholder = {
+                    Text(
+                        if (state.selectedTab == 0) "Sure, konu veya ayet ara..."
+                        else "Sure adı, numarası veya anlamı ara..."
+                    )
+                },
                 leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                 trailingIcon = {
                     if (state.searchQuery.isNotEmpty()) {
@@ -102,55 +145,166 @@ fun TefsirListScreen(
                 modifier = Modifier.fillMaxWidth()
             )
 
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(
-                    selected = state.onlyFavorites,
-                    onClick = onToggleFavorites,
-                    label = { Text("Favorilerim") }
-                )
-                if (state.surahFilter != null) {
+            if (state.selectedTab == 0) {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(
-                        selected = true,
-                        onClick = onClearSurahFilter,
-                        label = { Text("Sure #${state.surahFilter} ×") }
+                        selected = state.onlyFavorites,
+                        onClick = onToggleFavorites,
+                        label = { Text("Favorilerim") }
                     )
+                    if (state.surahFilter != null) {
+                        FilterChip(
+                            selected = true,
+                            onClick = onClearSurahFilter,
+                            label = { Text("Sure #${state.surahFilter} ×") }
+                        )
+                    }
                 }
             }
         }
 
-        if (state.filteredTefsirs.isEmpty()) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(32.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center
-            ) {
-                Text(
-                    text = "Aramanıza uygun tefsir bulunamadı.",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold
-                )
-                Spacer(Modifier.height(6.dp))
-                Text(
-                    text = "Farklı bir anahtar kelime deneyin veya filtreyi temizleyin.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center
-                )
+        if (state.selectedTab == 0) {
+            if (state.filteredTefsirs.isEmpty()) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(32.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
+                ) {
+                    Text(
+                        text = "Bu filtreye uygun konulu tefsir bulunamadı.",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        textAlign = TextAlign.Center
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        text = if (state.surahFilter != null) {
+                            "Bu surenin tüm ayet tefsirlerini el-Muhtasar Tefsiri ile okuyabilirsiniz."
+                        } else {
+                            "Farklı bir anahtar kelime deneyin veya 114 Sure (el-Muhtasar) sekmesine geçin."
+                        },
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center
+                    )
+                    if (state.surahFilter != null) {
+                        Spacer(Modifier.height(14.dp))
+                        Button(
+                            onClick = { onSelectSurahTefsir(state.surahFilter) },
+                            colors = ButtonDefaults.buttonColors(containerColor = PrimaryEmerald),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Text("Sure #${state.surahFilter} el-Muhtasar Tefsirini Aç →")
+                        }
+                    }
+                }
+            } else {
+                LazyColumn(
+                    contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 24.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    items(state.filteredTefsirs, key = { it.id }) { tefsir ->
+                        TefsirCard(
+                            tefsir = tefsir,
+                            onClick = { onSelectTefsir(tefsir.id) },
+                            onToggleFavorite = { onToggleItemFavorite(tefsir) }
+                        )
+                    }
+                }
             }
         } else {
             LazyColumn(
                 contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 24.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                items(state.filteredTefsirs, key = { it.id }) { tefsir ->
-                    TefsirCard(
-                        tefsir = tefsir,
-                        onClick = { onSelectTefsir(tefsir.id) },
-                        onToggleFavorite = { onToggleItemFavorite(tefsir) }
+                item {
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)
+                    ) {
+                        Text(
+                            text = "el-Muhtasar Tefsiri (Tefsir Kur'an Araştırmaları Merkezi), sürüm 1.1.0 • Kaynak: QuranEnc.com",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onPrimaryContainer,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 12.dp, vertical = 8.dp)
+                        )
+                    }
+                }
+                items(state.filteredSurahs, key = { it.number }) { surah ->
+                    SurahTefsirRowCard(
+                        surah = surah,
+                        onClick = { onSelectSurahTefsir(surah.number) }
                     )
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun SurahTefsirRowCard(
+    surah: Surah,
+    onClick: () -> Unit
+) {
+    Card(
+        onClick = onClick,
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.primaryContainer),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = "${surah.number}",
+                    style = MaterialTheme.typography.labelLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                )
+            }
+
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = "${surah.turkishName} Suresi",
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    text = "${surah.meaning} • ${surah.ayahCount} ayet tefsiri",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
+
+            Column(horizontalAlignment = Alignment.End) {
+                Text(
+                    text = surah.arabicName,
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Text(
+                    text = "${surah.juzNumber}. Cüz",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
         }
     }
@@ -223,6 +377,229 @@ private fun TefsirCard(
                 color = MaterialTheme.colorScheme.primary,
                 fontWeight = FontWeight.Medium
             )
+        }
+    }
+}
+
+@Composable
+fun SurahTefsirDetailScreen(
+    state: TefsirUiState,
+    onBack: () -> Unit,
+    onSearchChange: (String) -> Unit,
+    onIncreaseFont: () -> Unit,
+    onDecreaseFont: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val readingBg = LocalReadingBackground.current
+    val surah = state.selectedSurah
+
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .background(readingBg)
+    ) {
+        Surface(
+            color = MaterialTheme.colorScheme.surface,
+            contentColor = MaterialTheme.colorScheme.onSurface,
+            shadowElevation = 2.dp
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 8.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.weight(1f)
+                ) {
+                    IconButton(onClick = onBack) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "Geri",
+                            tint = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                    Column {
+                        Text(
+                            text = if (surah != null) "${surah.turkishName} Suresi Tefsiri" else "Sure Tefsiri",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        if (surah != null) {
+                            Text(
+                                text = "${surah.ayahCount} Ayet • ${surah.revelationType} • el-Muhtasar",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                }
+
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    IconButton(onClick = onDecreaseFont) {
+                        Text("A-", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                    }
+                    IconButton(onClick = onIncreaseFont) {
+                        Text("A+", fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                    }
+                }
+            }
+        }
+
+        if (state.isLoadingSurahTefsir && state.selectedSurahAyahs.isEmpty()) {
+            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    CircularProgressIndicator(color = PrimaryEmerald)
+                    Spacer(Modifier.height(10.dp))
+                    Text(
+                        text = "Sure tefsiri hazırlanıyor...",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+            return
+        }
+
+        LazyColumn(
+            contentPadding = PaddingValues(horizontal = 18.dp, vertical = 14.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            item {
+                OutlinedTextField(
+                    value = state.surahAyahSearchQuery,
+                    onValueChange = onSearchChange,
+                    placeholder = { Text("Ayet no, meal veya tefsir içinde ara...") },
+                    leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                    trailingIcon = {
+                        if (state.surahAyahSearchQuery.isNotEmpty()) {
+                            IconButton(onClick = { onSearchChange("") }) {
+                                Icon(Icons.Default.Close, contentDescription = "Temizle")
+                            }
+                        }
+                    },
+                    singleLine = true,
+                    shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+
+            item {
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f)
+                ) {
+                    Text(
+                        text = "Tefsir: el-Muhtasar Tefsiri (Tefsir Kur'an Araştırmaları Merkezi), sürüm 1.1.0\nMeal: Dr. Ali Özek ve diğerleri, sürüm 1.0.1 • Kaynak: QuranEnc.com",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 12.dp, vertical = 9.dp)
+                    )
+                }
+            }
+
+            items(state.filteredSurahAyahs, key = { it.numberInQuran }) { ayah ->
+                SurahAyahTefsirCard(
+                    ayah = ayah,
+                    fontScale = state.fontScale
+                )
+            }
+
+            item {
+                Spacer(Modifier.height(20.dp))
+            }
+        }
+    }
+}
+
+@Composable
+private fun SurahAyahTefsirCard(
+    ayah: Ayah,
+    fontScale: Float
+) {
+    Card(
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline)
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = MaterialTheme.colorScheme.primaryContainer
+                ) {
+                    Text(
+                        text = "${ayah.surahNumber}:${ayah.numberInSurah} • ${ayah.numberInSurah}. Ayet",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                    )
+                }
+                Text(
+                    text = "Sayfa ${ayah.page}",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+
+            Text(
+                text = ayah.arabicText,
+                fontSize = (22f * fontScale).sp,
+                lineHeight = (38f * fontScale).sp,
+                textAlign = TextAlign.End,
+                fontWeight = FontWeight.Medium,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            Text(
+                text = ayah.turkishText,
+                fontSize = (14.5f * fontScale).sp,
+                lineHeight = (22f * fontScale).sp,
+                fontStyle = FontStyle.Italic,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+
+            if (ayah.tefsirText.isNotBlank()) {
+                HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.5f))
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = PrimaryEmerald.copy(alpha = 0.08f)
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        Text(
+                            text = "el-Muhtasar Tefsiri",
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary
+                        )
+                        Text(
+                            text = ayah.tefsirText,
+                            fontSize = (15f * fontScale).sp,
+                            lineHeight = (24f * fontScale).sp,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                }
+            }
         }
     }
 }

@@ -5,8 +5,12 @@
     android:layout_height="match_parent"
     android:background="@drawable/widget_bg_emerald"
     android:orientation="vertical"
-    android:padding="14dp">
+    android:paddingLeft="12dp"
+    android:paddingTop="10dp"
+    android:paddingRight="12dp"
+    android:paddingBottom="10dp">
 
+    <!-- Header: Title + Next Prayer Pill -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -18,8 +22,10 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="GÜNÜN AYETİ"
-            android:textColor="#F6E3A1"
+            android:letterSpacing="0.06"
+            android:maxLines="1"
+            android:text="✦ GÜNÜN AYETİ"
+            android:textColor="#F2D16B"
             android:textSize="10sp"
             android:textStyle="bold" />
 
@@ -28,39 +34,79 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="@drawable/widget_chip_bg"
+            android:fontFamily="monospace"
             android:paddingLeft="8dp"
             android:paddingTop="2dp"
             android:paddingRight="8dp"
             android:paddingBottom="2dp"
-            android:text="İkindi 15:40"
+            android:text="İkindi • 15:40"
             android:textColor="#FFFFFF"
-            android:textSize="11sp"
+            android:textSize="10.5sp"
             android:textStyle="bold" />
     </LinearLayout>
 
-    <TextView
-        android:id="@+id/tv_verse_body"
+    <!-- Framed Frosted Quote Panel with Left Gold Accent Bar -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="8dp"
+        android:layout_marginTop="7dp"
+        android:layout_marginBottom="7dp"
         android:layout_weight="1"
-        android:ellipsize="end"
-        android:maxLines="4"
-        android:text="&quot;Bilesiniz ki, kalpler ancak Allah'ı anmakla huzur bulur.&quot;"
-        android:textColor="#FFFFFF"
-        android:textSize="13sp"
-        android:textStyle="italic" />
+        android:background="@drawable/widget_panel_bg"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="9dp"
+        android:paddingTop="7dp"
+        android:paddingRight="10dp"
+        android:paddingBottom="7dp">
 
-    <TextView
-        android:id="@+id/tv_verse_ref"
+        <ImageView
+            android:layout_width="3dp"
+            android:layout_height="match_parent"
+            android:layout_marginRight="9dp"
+            android:background="#D4AF37"
+            android:contentDescription="@null" />
+
+        <TextView
+            android:id="@+id/tv_verse_body"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:lineSpacingExtra="2dp"
+            android:maxLines="3"
+            android:text="&quot;Bilesiniz ki, kalpler ancak Allah'ı anmakla huzur bulur.&quot;"
+            android:textColor="#FFFFFF"
+            android:textSize="12.5sp"
+            android:textStyle="italic" />
+    </LinearLayout>
+
+    <!-- Footer: Reference + Action Hint -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:ellipsize="end"
-        android:maxLines="1"
-        android:text="Ra'd Suresi, 28 • Tefsirini oku →"
-        android:textColor="#C9EFE0"
-        android:textSize="11sp"
-        android:textStyle="bold" />
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tv_verse_ref"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Ra'd Suresi, 28"
+            android:textColor="#CBEFE1"
+            android:textSize="10.5sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Tefsiri oku →"
+            android:textColor="#F2D16B"
+            android:textSize="10sp"
+            android:textStyle="bold" />
+    </LinearLayout>
 
 </LinearLayout>

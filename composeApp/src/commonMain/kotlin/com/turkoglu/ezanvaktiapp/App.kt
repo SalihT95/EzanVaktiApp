@@ -45,6 +45,7 @@ import com.turkoglu.ezanvaktiapp.ui.screens.QuranListScreen
 import com.turkoglu.ezanvaktiapp.ui.screens.QuranReaderScreen
 import com.turkoglu.ezanvaktiapp.ui.screens.SettingsScreen
 import com.turkoglu.ezanvaktiapp.ui.screens.SplashScreen
+import com.turkoglu.ezanvaktiapp.ui.screens.SurahTefsirDetailScreen
 import com.turkoglu.ezanvaktiapp.ui.screens.TefsirDetailScreen
 import com.turkoglu.ezanvaktiapp.ui.screens.TefsirListScreen
 import com.turkoglu.ezanvaktiapp.ui.screens.TrackingScreen
@@ -321,13 +322,35 @@ private fun EzanVaktiAppShell() {
 
                 TefsirListScreen(
                     state = state,
+                    onSelectTab = viewModel::selectTab,
                     onSearchChange = viewModel::updateSearchQuery,
                     onToggleFavorites = viewModel::toggleOnlyFavorites,
                     onClearSurahFilter = { viewModel.setSurahFilter(null) },
                     onSelectTefsir = { tefsirId ->
                         navController.navigate(AppRoute.TefsirDetail(tefsirId))
                     },
+                    onSelectSurahTefsir = { surahNum ->
+                        navController.navigate(AppRoute.SurahTefsir(surahNum))
+                    },
                     onToggleItemFavorite = viewModel::toggleFavorite
+                )
+            }
+
+            composable<AppRoute.SurahTefsir> { entry ->
+                val route = entry.toRoute<AppRoute.SurahTefsir>()
+                val viewModel: TefsirViewModel = koinViewModel()
+                val state by viewModel.state.collectAsStateWithLifecycle()
+
+                LaunchedEffect(route.surahNumber) {
+                    viewModel.openSurahTefsir(route.surahNumber)
+                }
+
+                SurahTefsirDetailScreen(
+                    state = state,
+                    onBack = { navController.popBackStack() },
+                    onSearchChange = viewModel::updateSurahAyahSearchQuery,
+                    onIncreaseFont = viewModel::increaseFontScale,
+                    onDecreaseFont = viewModel::decreaseFontScale
                 )
             }
 

@@ -42,7 +42,27 @@ class GetDailyTefsirAndHadithUseCase {
         17 to ContextualMapping("Zaman, Faydalı Amel ve Sabır", listOf(8, 12, 14)),
         18 to ContextualMapping("Şükür, İbadet ve İnfak", listOf(22, 13, 6)),
         19 to ContextualMapping("Saf Tevhid ve İhlas", listOf(23, 10, 24)),
-        20 to ContextualMapping("Allah'a Sığınma ve Dua", listOf(9, 11, 10))
+        20 to ContextualMapping("Allah'a Sığınma ve Dua", listOf(9, 11, 10)),
+        21 to ContextualMapping("Sabır, Şükür ve Namazla Direniş", listOf(12, 2, 11)),
+        22 to ContextualMapping("Allah'a Yakınlık ve Samimi Dua", listOf(9, 11, 20)),
+        23 to ContextualMapping("Öfkeyi Yutmak, Affetmek ve İnfak", listOf(5, 22, 20)),
+        24 to ContextualMapping("Emanet, Liyakat ve Adalet", listOf(25, 8, 5)),
+        25 to ContextualMapping("İlâhî İlim ve İhsan Bilinci", listOf(24, 10, 1)),
+        26 to ContextualMapping("Dua Edebi, Korku ve Ümit", listOf(9, 20, 12)),
+        27 to ContextualMapping("Tevekkül, Huzur ve Sadakat", listOf(12, 17, 11)),
+        28 to ContextualMapping("Şükür, Kanaat ve Bereket", listOf(13, 12, 22)),
+        29 to ContextualMapping("Adalet, İhsan ve Akraba Hukuku", listOf(18, 19, 5)),
+        30 to ContextualMapping("Kalp Aydınlığı ve Hidayet Nûru", listOf(15, 11, 24)),
+        31 to ContextualMapping("Tevazu, Gece İbadeti ve İtidal", listOf(5, 6, 13)),
+        32 to ContextualMapping("Peygamber Sevgisi ve Salavât", listOf(10, 5, 15)),
+        33 to ContextualMapping("Rahmet, Tevbe ve Ümit", listOf(20, 9, 12)),
+        34 to ContextualMapping("İstikamet ve Kötülüğü İyilikle Savmak", listOf(14, 7, 5)),
+        35 to ContextualMapping("Esmâü'l-Hüsnâ ve Zikir", listOf(10, 11, 23)),
+        36 to ContextualMapping("Takvâ, Çıkış Yolu ve Tevekkül", listOf(12, 13, 1)),
+        37 to ContextualMapping("Gece Kıyamı ve Kur'an Tertîli", listOf(15, 3, 14)),
+        38 to ContextualMapping("İnsan Onuru ve Salih Amel", listOf(24, 8, 14)),
+        39 to ContextualMapping("İlk Vahiy: İlim ve Öğrenmek", listOf(16, 15, 1)),
+        40 to ContextualMapping("İbadette İhlas ve Sosyal Merhamet", listOf(1, 20, 22))
     )
 
     operator fun invoke(

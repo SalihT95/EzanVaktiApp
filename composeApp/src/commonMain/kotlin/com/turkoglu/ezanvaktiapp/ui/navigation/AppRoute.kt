@@ -25,6 +25,9 @@ sealed interface AppRoute {
     data class TefsirDetail(val tefsirId: Int) : AppRoute
 
     @Serializable
+    data class SurahTefsir(val surahNumber: Int) : AppRoute
+
+    @Serializable
     data class HadithList(val highlightHadithId: Int? = null) : AppRoute
 
     @Serializable
